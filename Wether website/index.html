@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wether App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <div class="card">
+    <div class="search">
+        <input type="text" placeholder="enter city name"
+        spellcheck="false">
+        <button><img src="image/search.png" ></button>
+    </div>
+    <div class="error">
+        <p>Invalid City name</p>
+    </div>
+
+<!--  agar hm city galat select kr liye to ek error message print karane k
+  ke liye  -->
+
+    <div class="weather">
+        <img src="image/rain.png" class="weather-icon">
+        <h1 class="temp">22°C</h1>
+        <h2 class="city">New York</h2>
+
+        <div class="details">
+            <div class="col">
+                <img src="image/humidity.png" >
+                <div>
+                    <p class="humidity">50%</p>
+                    <p>Humidity</p>
+                </div>
+
+            </div>
+
+            <div class="col">
+                <img src="image/wind.png" >
+                <div>
+                    <p class="wind">15 Km/h</p>
+                    <p>Wind Speed</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+   </div> 
+
+   <script>
+
+
+   const apiKey ="b42485b1e4481f6a7adde98a8e7f74f7";
+   const apiUrl ="https://api.openweathermap.org/data/2.5/weather?units=metric&q=";
+
+   const searchBox = document.querySelector(".search input");
+   const searchBtn = document.querySelector(".search button");
+   const wetherIcon = document.querySelector(".weather-icon");
+
+   async function checkWether(city){
+   const response = await fetch(apiUrl + city + `&appid=${apiKey}`);
+   // code for print invalid city name when we type incorect city name
+
+   if(response.status == 404){
+    document.querySelector(".error").style.display = "block";
+    // document.querySelector(".weather").style.display = "none";
+   }
+   else{
+      var data = await response.json();
+
+    console.log(data);
+
+    document.querySelector(".city").innerHTML = data.name;
+    document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+    document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+    document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+    
+    //  updating the image according to their wether condition
+
+    if(data.weather[0].main == "Clouds"){
+        wetherIcon.src = "image/clouds.png";
+    }
+    else if(data.weather[0].main == "Clear"){
+        wetherIcon.src = "image/clear.png";
+    }
+    else if(data.weather[0].main == "Rain"){
+        wetherIcon.src = "image/rain.png";
+    }
+    else if(data.weather[0].main == "Drizzle"){
+        wetherIcon.src = "image/drizzle.png";
+    }
+    else if(data.weather[0].main == "Mist"){
+        wetherIcon.src = "image/mist.png";
+    }
+    document.querySelector(".error").style.display = "none";
+   }
+//    var data = await response.json();
+
+//     console.log(data);
+
+//     document.querySelector(".city").innerHTML = data.name;
+//     document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
+//     document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
+//     document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+    
+//     //  updating the image according to their wether condition
+
+//     if(data.weather[0].main == "Clouds"){
+//         wetherIcon.src = "image/clouds.png";
+//     }
+//     else if(data.weather[0].main == "Clear"){
+//         wetherIcon.src = "image/clear.png";
+//     }
+//     else if(data.weather[0].main == "Rain"){
+//         wetherIcon.src = "image/rain.png";
+//     }
+//     else if(data.weather[0].main == "Drizzle"){
+//         wetherIcon.src = "image/drizzle.png";
+//     }
+//     else if(data.weather[0].main == "Mist"){
+//         wetherIcon.src = "image/mist.png";
+//     }
+
+    
+}
+
+   searchBtn.addEventListener("click", ()=>{
+    checkWether(searchBox.value);
+   })
+
+   </script>
+
+</body>
+</html>
